@@ -12,7 +12,7 @@ Structured around the Agent Skills specification and inspired by Matt Pocock's `
 | :--- | :--- | :--- | :--- |
 | **`trem`** | `software` | Language-agnostic **Human-in-the-Loop (Hi-t-Lo)** enterprise engineering, TDD code generation, code review, and refactoring framework based on four pillars: **T**estable, **R**eadable, **E**xtensible, and **M**aintainable. | [`SKILL.md`](skills/software/trem/SKILL.md) |
 | **`trem-python`** | `software` | Python-specific **Hi-t-Lo** TREM engineering framework (extends `trem`) covering `pytest` TDD, `uv`, `typer`, `fastapi`, `pydantic`, `logging`, `alembic` / `sqlalchemy`, and `fastmcp`. | [`SKILL.md`](skills/software/trem-python/SKILL.md) |
-| **`skillmcp`** | `ai` / `software` | Stateless Model Context Protocol (MCP) server integration over Streamable HTTP to discover, search, inspect, and retrieve agent skills dynamically. | [`SKILL.md`](skills/ai/skillmcp/SKILL.md) |
+| **`skillmcp`** | `ai` | Stateless Model Context Protocol (MCP) server integration over Streamable HTTP to discover, search, inspect, and retrieve agent skills dynamically. | [`SKILL.md`](skills/ai/skillmcp/SKILL.md) |
 | **`pour-over-barista`** | `for-fun` | Master barista guide for pour-over coffee brewing, Timemore S3 Chestnut grinder calibration, 3-Pour and 4:6 brewing methods, and extraction troubleshooting. | [`SKILL.md`](skills/for-fun/pour-over-barista/SKILL.md) |
 
 ---

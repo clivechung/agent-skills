@@ -1,6 +1,7 @@
 ---
 name: pour-over-barista
 description: Master pour-over coffee brewing guide, hardware recommendations, and dynamic recipe dialer. Use when the user asks how to brew pour-over coffee, dial in coffee beans, choose a grinder, or troubleshoot sour, bitter, or astringent drip coffee.
+category: for-fun
 ---
 
 # Pour-Over Barista Guide
