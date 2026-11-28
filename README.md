@@ -11,7 +11,7 @@ Structured around the Agent Skills specification and inspired by Matt Pocock's `
 | Skill Name | Category | Primary Focus & Purpose | Skill File |
 | :--- | :--- | :--- | :--- |
 | **`trem`** | `software` | Language-agnostic **Human-in-the-Loop (Hi-t-Lo)** enterprise engineering, TDD code generation, code review, and refactoring framework based on four pillars: **T**estable, **R**eadable, **E**xtensible, and **M**aintainable. | [`SKILL.md`](skills/software/trem/SKILL.md) |
-| **`trem-python`** | `software` | Python-specific TREM engineering framework covering `uv`, `typer`, `fastapi`, `pydantic`, `logging`, `alembic` / `sqlalchemy`, and `fastmcp`. | [`SKILL.md`](skills/software/trem-python/SKILL.md) |
+| **`trem-python`** | `software` | Python-specific **Hi-t-Lo** TREM engineering framework (extends `trem`) covering `pytest` TDD, `uv`, `typer`, `fastapi`, `pydantic`, `logging`, `alembic` / `sqlalchemy`, and `fastmcp`. | [`SKILL.md`](skills/software/trem-python/SKILL.md) |
 | **`skillmcp`** | `ai` / `software` | Stateless Model Context Protocol (MCP) server integration over Streamable HTTP to discover, search, inspect, and retrieve agent skills dynamically. | [`SKILL.md`](skills/ai/skillmcp/SKILL.md) |
 | **`pour-over-barista`** | `for-fun` | Master barista guide for pour-over coffee brewing, Timemore S3 Chestnut grinder calibration, 3-Pour and 4:6 brewing methods, and extraction troubleshooting. | [`SKILL.md`](skills/for-fun/pour-over-barista/SKILL.md) |
 
@@ -35,19 +35,19 @@ Guides Human-in-the-Loop (Hi-t-Lo) enterprise development using TDD as the Defin
 
 ---
 
-### 2. `trem-python` — Modern Python Engineering Framework
+### 2. `trem-python` — Hi-t-Lo Python Enterprise Engineering Framework
 
-Audits and builds Python applications using modern idiomatic tooling: `uv`, `pydantic-settings`, `logging`, `fastapi`, `typer`, `alembic`, `sqlalchemy` (async), and `fastmcp`.
+Extends [`trem`](skills/software/trem/SKILL.md) for Python codebases using Hi-t-Lo TDD (`pytest`) and modern idiomatic tooling: `uv`, `pydantic-settings`, `logging`, `fastapi`, `typer`, `alembic`, `sqlalchemy` (async), and `fastmcp`.
 
 **Sample Prompts:**
-- *"Build a new FastAPI microservice with Pydantic settings and async SQLAlchemy following TREM Python standards."*
+- *"Build a new FastAPI microservice with Pydantic settings and async SQLAlchemy using Hi-t-Lo TDD and TREM Python standards."*
 - *"Review this legacy Python script, eliminate bare `print()` statements, and convert configuration to Pydantic BaseSettings."*
-- *"Create a testable Typer CLI tool with shared domain services and pytest fixtures."*
+- *"Harden this PoC Typer CLI tool into a testable enterprise module with shared domain services and pytest fixtures."*
 
 **Example Agent Workflow:**
-1. Inspects dependency management (`uv` / `pyproject.toml`) and architectural layer separation.
-2. Ensures all endpoints use `fastapi.Depends()` for test isolation with `pytest` and `httpx.AsyncClient`.
-3. Verifies schema migrations are tracked via `alembic` and logging uses `logging.getLogger(__name__)`.
+1. Defines Pydantic models, `typing.Protocol` contracts, and `pytest` tests upfront as the Definition of Done (with a Hi-t-Lo checkpoint).
+2. Ensures all endpoints use `fastapi.Depends()` for test isolation with `pytest` and `httpx.AsyncClient(transport=ASGITransport(app=app))`.
+3. Verifies schema migrations are tracked via `alembic`, logging uses `logging.getLogger(__name__)`, and audit/ownership notes accompany the handoff.
 
 ---
 

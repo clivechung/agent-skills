@@ -14,6 +14,7 @@ Testability ensures that any module, service, endpoint, or CLI command can be ve
 - **Fixture-First Testing (`pytest`)**: Leverage `pytest` fixtures for database transactions, mock clients, and configuration overrides.
 - **Modern Async ASGI Test Isolation**: Use `pytest-asyncio` with `httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test")`. Avoid legacy `httpx.AsyncClient(app=app)` or `starlette.testclient.TestClient` which trigger deprecation warnings.
 - **CLI Testability (`typer.testing.CliRunner`)**: Keep command logic decoupled from presentation so tests can check exit codes, stdout, and error paths without spawning sub-processes.
+- **TDD as Definition of Done (`pytest` First)**: In Human-in-the-Loop (Hi-t-Lo) Python workflows, write failing `pytest` / `pytest-asyncio` tests before implementing service logic. Tests establish explicit AI context, serve as the objective Definition of Done, and act as living documentation for knowledge transfer.
 
 ```python
 # GOOD: Fully testable service with injected protocol dependency
@@ -42,6 +43,7 @@ Readability minimizes cognitive overhead, allowing any engineer or AI agent to u
 - **Standard Library Logging (`logging`)**: Module-level logger `logger = logging.getLogger(__name__)`. Use proper log levels (`DEBUG`, `INFO`, `WARNING`, `ERROR`) and structured parameters (`logger.info("Processed order", extra={"order_id": order.id})`). Never use `print()`.
 - **Guard Clauses & Flat Code**: Exit early on invalid conditions, reducing nested `if/else` blocks to at most 1-2 levels.
 - **Pydantic for Data Boundaries**: Use Pydantic models for request bodies, responses, and external payloads to make data shapes self-documenting.
+- **Coding Standards & Audit Traceability**: Follow PEP 8 and repository lint/type-checking rules (e.g., `ruff`, `mypy`/`pyright`) consistently, and add concise rationale comments for non-obvious business or compliance rules so future engineers and auditors can verify intent quickly.
 
 ```python
 # GOOD: Readable with guard clauses, strict type hints, and standard logging

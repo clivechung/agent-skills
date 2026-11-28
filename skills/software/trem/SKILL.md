@@ -22,6 +22,8 @@ A software engineering quality framework built for **Human-in-the-Loop (Hi-t-Lo)
 - **Skip or lighten this skill when**:
   - Building a throwaway PoC, exploratory spike, or short-lived "vibe-coding" prototype where rapid validation outweighs long-term ownership. (If the prototype graduates to production, run **Workflow 3** to harden it.)
 
+> **Language-Specific Extension — Python**: When working on Python codebases (`.py`, `pyproject.toml`, `uv`, FastAPI, Typer, Pydantic, SQLAlchemy/Alembic, FastMCP), load and follow [`trem-python`](../trem-python/SKILL.md) alongside this skill for Python-specific stack standards, `pytest` TDD patterns, and idioms.
+
 ---
 
 ## Core Philosophy: Hi-t-Lo Enterprise Engineering
@@ -177,6 +179,7 @@ When providing a TREM code review, use the following structured output:
 
 ## 📚 Deep Dive References & Examples
 
+- [TREM Python Extension (`trem-python`)](../trem-python/SKILL.md) — Use for Python codebases (`uv`, `pytest`, FastAPI, Typer, Pydantic, Alembic/SQLAlchemy, FastMCP).
 - [TREM Principles In-Depth](references/trem-principles.md) — Comprehensive technical reference on modern software design patterns, TDD, and standards for T, R, E, and M.
 - [Anti-Patterns & Code Smells](references/anti-patterns.md) — Catalog of typical violations and how to diagnose them.
 - [Review Rubric & Scoring Guide](references/review-rubric.md) — Severity tiers (Blocker, Needs Work, Pass) and rubric definitions.
