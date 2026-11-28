@@ -21,13 +21,16 @@ When reviewing code, assign a rating to each of the 4 pillars:
 ### 1. Testability (T)
 
 - 🟢 **Pass**:
+  - Meaningful unit tests exist as the Definition of Done (TDD), documenting expected behavior and edge cases.
   - All external dependencies (I/O, network, database, time, crypto) are injected.
   - Business logic is isolated from infrastructure.
   - 100% of branch logic can be unit-tested without network/DB mocks or monkey-patching.
 - 🟡 **Needs Work**:
+  - Code is structurally testable, but tests are incomplete or missing edge-case coverage.
   - Some optional dependencies instantiated inline with default fallbacks.
   - Unit testing requires extensive mocking libraries or reflection.
 - 🔴 **Blocker**:
+  - No unit tests for new or modified critical business logic, and design prevents isolated testing.
   - Direct database/HTTP calls embedded in core business logic.
   - Global mutable state or static singletons preventing concurrent testing.
 
@@ -36,15 +39,17 @@ When reviewing code, assign a rating to each of the 4 pillars:
 ### 2. Readability (R)
 
 - 🟢 **Pass**:
+  - Follows repository coding standards, lint rules, and domain naming conventions consistently.
   - Clear, intent-revealing names conforming to domain terms.
   - Cognitive complexity is low: shallow nesting ($\le 2$ levels), guard clauses used.
-  - Comments explain non-obvious business rules or performance trade-offs without restating code.
+  - Comments explain non-obvious business rules, compliance constraints, or performance trade-offs without restating code.
 - 🟡 **Needs Work**:
+  - Minor deviations from team coding standards or missing rationale on non-obvious domain logic.
   - 3-4 levels of nesting or overly dense inline boolean expressions.
   - A few vague names (`data`, `temp`, `res`).
 - 🔴 **Blocker**:
   - Deep pyramid of doom ($\ge 5$ levels of indentation).
-  - Obfuscated "clever" one-liners or misleading variable names.
+  - Obfuscated "clever" one-liners, misleading variable names, or opaque compliance-critical logic that engineers cannot explain or audit.
 
 ---
 

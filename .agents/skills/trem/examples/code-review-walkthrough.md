@@ -107,6 +107,13 @@ The `OrderProcessor` contains significant architectural risks across all 4 pilla
 
 ---
 
+## 🛡️ Ownership, Knowledge Transfer & Audit Notes
+- **Architectural Rationale (*Why*)**: Separating pricing, payment dispatch, and persistence isolates financial rules from third-party payment SDKs so future gateways can be added without re-auditing core billing logic.
+- **Verification Evidence**: Deterministic unit tests cover weekend vs. weekday discounting (via injected `Clock`), payment failure propagation, and order persistence—serving as the Definition of Done.
+- **Human Sign-Off Focus**: Confirm whether weekend 10% discounts should evaluate against UTC or customer local time, and confirm retry/idempotency policy for failed gateway charges.
+
+---
+
 ## 🚀 Refactored Implementation (TREM Compliant)
 
 ```typescript
@@ -233,4 +240,55 @@ export class OrderProcessor {
     }
   }
 }
+```
+
+---
+
+## ✅ TDD Verification Tests (Definition of Done)
+
+```typescript
+describe('PricingService', () => {
+  it('applies 10% weekend discount deterministically on Saturday', () => {
+    const saturdayClock: Clock = { now: () => new Date('2026-11-28T12:00:00Z') };
+    const pricing = new PricingService(saturdayClock);
+
+    const total = pricing.calculateTotal([{ id: 'sku-1', price: 100, quantity: 2 }]);
+    expect(total).toBe(180);
+  });
+
+  it('charges full subtotal on weekdays', () => {
+    const wednesdayClock: Clock = { now: () => new Date('2026-11-25T12:00:00Z') };
+    const pricing = new PricingService(wednesdayClock);
+
+    const total = pricing.calculateTotal([{ id: 'sku-1', price: 100, quantity: 2 }]);
+    expect(total).toBe(200);
+  });
+});
+
+describe('OrderProcessor', () => {
+  it('propagates explicit context instead of swallowing payment gateway errors', async () => {
+    const failingGateway: PaymentGateway = {
+      supports: (method) => method === 'CREDIT_CARD',
+      charge: async () => {
+        throw new Error('Card declined');
+      },
+    };
+    const saveMock = jest.fn();
+    const processor = new OrderProcessor(
+      new PricingService({ now: () => new Date('2026-11-25T12:00:00Z') }),
+      new PaymentGatewayRegistry([failingGateway]),
+      { save: saveMock }
+    );
+
+    await expect(
+      processor.process({
+        id: 'ord-42',
+        items: [{ id: 'sku-1', price: 50, quantity: 1 }],
+        paymentMethod: 'CREDIT_CARD',
+        paymentToken: 'tok_test',
+      })
+    ).rejects.toThrow('Payment processing failed for order ord-42: Card declined');
+    expect(saveMock).not.toHaveBeenCalled();
+  });
+});
 ```

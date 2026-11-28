@@ -26,6 +26,10 @@ Testable code is code whose correctness can be verified in isolation quickly, de
 4. **Observability & Assertion Clarity**
    - Functions should produce observable outcomes: return values, state changes, or explicit typed errors rather than silent internal mutations.
 
+5. **TDD as Definition of Done & Living Knowledge Transfer**
+   - In Human-in-the-Loop (Hi-t-Lo) AI workflows, tests should be agreed upon *before* generating implementation code.
+   - Tests serve three enterprise purposes simultaneously: unambiguous context for the AI, an objective **Definition of Done**, and executable documentation that transfers domain knowledge to future engineers and auditors.
+
 ---
 
 ## 2. Readability (R)
@@ -49,6 +53,10 @@ Readable code reduces the cognitive load required for another engineer (or an AI
 
 4. **Self-Documenting Type Contracts**
    - Use strict typing (TypeScript, Python type hints, Go structs, Java/C# generics) with descriptive custom types/enums rather than primitive obsession (`string` everywhere).
+
+5. **Team Coding Standards & Audit Traceability**
+   - Code must adhere to the repository's formatting, linting, naming, and architectural conventions so human owners can read and troubleshoot it without friction.
+   - Compliance-sensitive decisions (security boundaries, retention policies, financial rounding, regulatory checks) must be explicit in code structure and accompanied by concise rationale comments so teams can provide clear audit evidence.
 
 ---
 
