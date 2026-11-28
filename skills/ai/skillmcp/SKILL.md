@@ -3,7 +3,7 @@ name: skillmcp
 description: >-
   Connect to, query, and manage AI agent skills using the stateless SkillMCP (Skill Management System) server over Streamable HTTP.
   Use this skill whenever discovering, searching, inspecting, or fetching AI agent skills, reference documents, or examples from a containerized or remote SkillMCP server instance.
-category: software
+category: ai
 ---
 
 # SkillMCP MCP Server Integration
